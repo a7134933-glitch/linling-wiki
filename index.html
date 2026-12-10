@@ -182,11 +182,11 @@ body.admin .section-edit-row{display:flex}
   <aside class="side">
     <div class="sidehead"><span>자료실 목록 / 문서 분류</span><em>구역 7개</em></div>
     <nav class="groups" id="navigation"></nav>
-    <div class="sidefoot">접근 권한: 생존자 / 관리자<br>동기화: 현재 브라우저 · 로컬 보관소<br>개정 기준: 2026.11.23 기획서</div>
+    <div class="sidefoot">접근 권한: 전체 열람 / 최고 관리자 편집<br><span id="syncState">동기화: 공용 저장소 연결 확인 중</span><br>개정 기준: 2026.11.23 기획서</div>
   </aside>
   <main class="main">
     <div class="mainhead"><div class="crumb">자료실 / <b id="crumb">01 서버 개요</b></div></div>
-    <div class="admin-tools" id="adminTools"><span>관리자 모드 / 문서·사진·위키 버튼 색상 수정 가능</span><button class="btn red" id="editPage">현재 문서 편집</button><button class="btn" id="backupBtn">백업 내보내기</button><button class="btn" id="restoreBtn">백업 불러오기</button><button class="btn" id="changePassBtn">암호 변경</button><button class="btn" id="buttonColorBtn">위키 버튼 색상</button><button class="btn red" id="posterUploadBtn">제목 배너 사진 등록</button><button class="btn" id="posterRemoveBtn">제목 사진 제거</button><button class="btn red" id="pageBgUploadBtn">전체 배경 사진 등록</button><button class="btn" id="pageBgRemoveBtn">전체 배경 제거</button><input type="file" id="posterFile" accept="image/*" hidden><input type="file" id="pageBgFile" accept="image/*" hidden><input type="file" id="restoreFile" accept="application/json" hidden></div>
+    <div class="admin-tools" id="adminTools"><span>최고 관리자 전용 / 문서·사진·배경·버튼 색상 수정 가능</span><button class="btn red" id="editPage">현재 문서 편집</button><button class="btn" id="cloudMigrateBtn">기존 자료 클라우드 이전</button><button class="btn" id="backupBtn">백업 내보내기</button><button class="btn" id="restoreBtn">백업 불러오기</button><button class="btn" id="buttonColorBtn">위키 버튼 색상</button><button class="btn red" id="posterUploadBtn">제목 배너 사진 등록</button><button class="btn" id="posterRemoveBtn">제목 사진 제거</button><button class="btn red" id="pageBgUploadBtn">전체 배경 사진 등록</button><button class="btn" id="pageBgRemoveBtn">전체 배경 제거</button><input type="file" id="posterFile" accept="image/*" hidden><input type="file" id="pageBgFile" accept="image/*" hidden><input type="file" id="restoreFile" accept="application/json" hidden></div>
     <article class="article" id="article"></article>
   </main>
 </div>
@@ -197,9 +197,10 @@ body.admin .section-edit-row{display:flex}
 <div class="modalback" id="loginModal" role="dialog" aria-modal="true" aria-label="관리자 로그인">
  <div class="modal" style="max-width:390px">
   <div class="modalhead"><strong>접근 제한 / 관리자 전용</strong><button class="btn" data-close="loginModal">닫기</button></div>
-  <p class="editorhint">승인된 운영자만 관리자 암호를 입력하십시오. 최초 로그인 후 관리자 설정에서 암호를 변경할 수 있습니다.</p>
-  <div class="field"><label>관리자 암호</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="관리자 암호"></div>
-  <div class="modalactions"><button class="btn red" id="loginSubmit">관리자 모드 켜기</button></div>
+  <p class="editorhint">최고 관리자 계정으로 로그인해야 문서와 디자인을 수정할 수 있습니다. 일반 이용자는 로그인하지 않아도 문서를 볼 수 있습니다.</p>
+  <div class="field"><label>관리자 이메일</label><input id="loginEmail" type="email" autocomplete="username" placeholder="관리자 이메일 주소"></div>
+  <div class="field"><label>비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Supabase 계정 비밀번호"></div>
+  <div class="modalactions"><button class="btn red" id="loginSubmit">관리자 로그인</button></div>
  </div>
 </div>
 
@@ -231,21 +232,11 @@ body.admin .section-edit-row{display:flex}
  </div>
 </div>
 
-<!-- 암호 변경 -->
-<div class="modalback" id="passModal" role="dialog" aria-modal="true" aria-label="관리자 암호 변경">
- <div class="modal" style="max-width:430px">
-  <div class="modalhead"><strong>관리자 암호 변경</strong><button class="btn" data-close="passModal">닫기</button></div>
-  <div class="field"><label>현재 암호</label><input id="oldPass" type="password"></div>
-  <div class="field"><label>새 암호 (8자 이상 권장)</label><input id="newPass" type="password"></div>
-  <div class="modalactions"><button class="btn red" id="savePass">암호 변경</button></div>
- </div>
-</div>
-
 <!-- 위키 버튼 색상 편집 -->
 <div class="modalback" id="buttonColorModal" role="dialog" aria-modal="true" aria-label="위키 버튼 색상 설정">
  <div class="modal" style="max-width:650px">
   <div class="modalhead"><strong>위키 버튼 색상 편집기</strong><button class="btn" data-close="buttonColorModal">닫기</button></div>
-  <p class="editorhint">카테고리 버튼, 세부 문서 버튼, 일반 버튼과 강조 버튼의 색을 각각 선택할 수 있습니다. 색상을 고르면 미리보기에 즉시 반영되며, 저장하면 이 브라우저에 유지됩니다.</p>
+  <p class="editorhint">카테고리 버튼, 세부 문서 버튼, 일반 버튼과 강조 버튼의 색을 각각 선택할 수 있습니다. 색상을 고르면 미리보기에 즉시 반영되며, 저장하면 모든 방문자에게 같은 색상이 적용됩니다.</p>
   <div class="color-grid">
    <div class="color-field"><label for="cButtonBg">일반 버튼 배경</label><input id="cButtonBg" type="color" value="#ffffff"></div>
    <div class="color-field"><label for="cButtonText">일반 버튼 글자</label><input id="cButtonText" type="color" value="#3b4944"></div>
@@ -260,14 +251,23 @@ body.admin .section-edit-row{display:flex}
    <div class="color-field"><label for="cDocActiveBg">선택한 문서 배경</label><input id="cDocActiveBg" type="color" value="#fbefed"></div>
    <div class="color-field"><label for="cDocActiveText">선택한 문서 글자</label><input id="cDocActiveText" type="color" value="#742b26"></div>
   </div>
-  <div class="color-note">색상을 바꾼 뒤 ‘색상 저장’을 눌러주세요. ‘기본 색상으로 되돌리기’를 누르면 처음 디자인의 색으로 돌아갑니다. 다른 방문자에게 같은 색을 적용하려면 변경된 설정을 백업·배포해야 합니다.</div>
+  <div class="color-note">색상을 바꾼 뒤 ‘색상 저장’을 눌러주세요. ‘기본 색상으로 되돌리기’를 누르면 처음 디자인의 색으로 돌아갑니다. 저장된 색상은 공용 저장소에 반영되어 모든 방문자에게 표시됩니다.</div>
   <div class="modalactions"><button class="btn" id="resetButtonColors">기본 색상으로 되돌리기</button><button class="btn red" id="saveButtonColors">색상 저장</button></div>
  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Supabase connection values: replace these two placeholders before publishing.
+const SUPABASE_URL = 'https://wedpueedoqovfeutuniv.supabase.co/rest/v1/';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oiVt_B1l61rfWVgYaVFwRg_ednVuZD1';
+let supabaseClient = null;
+let authUser = null;
+let authRole = 'viewer';
+let cloudReady = false;
+let realtimeChannel = null;
 const baseDocs = {
  overview:{num:'01',title:'서버 개요',en:'서버 운영 개요',intro:'린링은 좀비로 붕괴한 서울 홍대를 배경으로 하는 마인크래프트 탈출형 생존 서버입니다. 안전지에서 준비한 뒤 파밍 구역에 진입하고, 물자를 챙겨 살아서 탈출하는 것이 핵심입니다.',tags:['핵심 시스템','탈출형 생존','서울 / 홍대'],stats:[['장르','익스트랙션 생존'],['배경','좀비 아포칼립스 서울'],['파티','1—3명'],['한 판','20분 (예시)'],['목표','생환·성장'],['위험','좀비 + PVP 구역']],blocks:[
   {h:'핵심 플레이 루프',type:'cards',items:[['01 / 준비','안전한 생존지에서 장비를 제작·수리하고 음식, 회복 아이템, 가방을 준비합니다.'],['02 / 진입','1~3명 파티로 일반 파밍지역 또는 시간제 PVP 파밍지역에 들어갑니다.'],['03 / 확보','상자와 장소를 탐색하고 재료·장비·열쇠·퀘스트 아이템을 챙깁니다. 소리를 내면 좀비가 몰려옵니다.'],['04 / 탈출','제한 시간과 위협을 관리하며 탈출합니다. 가지고 나온 물자가 다음 성장의 기반이 됩니다.']]},
@@ -361,7 +361,7 @@ const baseDocs = {
  ]}
 }
 
-// ===== Compact archive / accordion navigation / browser-local admin =====
+// ===== 린링 위키 / Supabase 공용 저장소 및 관리자 전용 편집 =====
 const STORAGE_DOCS='linring_archive_docs_v2';
 const STORAGE_PASS='linring_archive_admin_v2';
 const STORAGE_POSTER='LINRING_POSTER_BACKGROUND_V1';
@@ -411,6 +411,135 @@ function applyButtonTheme(theme){
 function shadeColor(hex,percent){const h=String(hex||'#ffffff').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return hex;const n=parseInt(h,16),r=Math.max(0,Math.min(255,(n>>16)+Math.round(2.55*percent))),g=Math.max(0,Math.min(255,((n>>8)&255)+Math.round(2.55*percent))),b=Math.max(0,Math.min(255,(n&255)+Math.round(2.55*percent)));return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');}
 function contrastText(hex){const h=String(hex||'#ffffff').replace('#','');if(!/^[0-9a-f]{6}$/i.test(h))return '#202827';const n=parseInt(h,16),r=n>>16,g=(n>>8)&255,b=n&255;return (r*299+g*587+b*114)/1000>155?'#202827':'#ffffff';}
 function collectButtonTheme(){const out={};Object.entries(BUTTON_THEME_FIELDS).forEach(([key,id])=>{out[key]=$(id).value;});return out;}
+
+
+// ===== Supabase 공용 저장소 연결 =====
+function cloudConfigured(){
+ return SUPABASE_URL.startsWith('https://') && SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+}
+function setSyncStatus(message,ok=true){
+ const el=$('syncState');if(el){el.textContent='동기화: '+message;el.style.color=ok?'#548263':'#a34b42';}
+}
+function categoryForDocument(id){
+ const group=groups.find(g=>g.ids.includes(id));return group?group.name:id;
+}
+async function uploadDataUrlIfNeeded(value,path){
+ if(!value || typeof value!=='string' || !value.startsWith('data:'))return value||null;
+ if(!supabaseClient)throw new Error('공용 저장소에 연결되지 않았습니다.');
+ const response=await fetch(value);const blob=await response.blob();
+ const ext=(blob.type==='image/png'?'png':blob.type==='image/jpeg'?'jpg':blob.type==='image/gif'?'gif':'webp');
+ const objectPath=`${path}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+ const {error}=await supabaseClient.storage.from('wiki-media').upload(objectPath,blob,{contentType:blob.type||'image/webp',cacheControl:'31536000',upsert:false});
+ if(error)throw error;
+ return supabaseClient.storage.from('wiki-media').getPublicUrl(objectPath).data.publicUrl;
+}
+async function prepareDocForCloud(id,doc){
+ const copy=JSON.parse(JSON.stringify(doc));
+ if(copy.cover)copy.cover=await uploadDataUrlIfNeeded(copy.cover,`documents/${id}/cover`);
+ for(let i=0;i<(copy.blocks||[]).length;i++){
+  if(copy.blocks[i].image)copy.blocks[i].image=await uploadDataUrlIfNeeded(copy.blocks[i].image,`documents/${id}/blocks`);
+ }
+ return copy;
+}
+async function saveCloudDocument(id){
+ if(!cloudReady||!supabaseClient||!authUser||authRole!=='admin')throw new Error('최고 관리자 로그인 및 공용 저장소 연결이 필요합니다.');
+ const cloudDoc=await prepareDocForCloud(id,docs[id]);
+ const row={slug:id,category_key:categoryForDocument(id),title:cloudDoc.title||id,summary:cloudDoc.intro||'',content:cloudDoc,hero_image_path:cloudDoc.cover||null,is_published:true,sort_order:Number(cloudDoc.num)||0,updated_by:authUser.id};
+ const {error}=await supabaseClient.from('wiki_documents').upsert(row,{onConflict:'slug'});
+ if(error)throw error;
+ docs[id]=cloudDoc;saveLocal();
+}
+async function saveCloudSetting(key,value){
+ if(!cloudReady||!supabaseClient||!authUser||authRole!=='admin')throw new Error('최고 관리자 로그인이 필요합니다.');
+ const {error}=await supabaseClient.from('site_settings').upsert({key,value,updated_by:authUser.id},{onConflict:'key'});
+ if(error)throw error;
+}
+async function loadCloudDocuments(render=true){
+ if(!supabaseClient)return;
+ const {data,error}=await supabaseClient.from('wiki_documents').select('slug,title,summary,content,hero_image_path,is_published,sort_order').eq('is_published',true).order('sort_order');
+ if(error)throw error;
+ if(data&&data.length){
+  const merged=JSON.parse(JSON.stringify(docs));
+  data.forEach(row=>{
+   let value=row.content||{};if(typeof value==='string'){try{value=JSON.parse(value);}catch{value={};}}
+   const restored={...(merged[row.slug]||{}),...(value||{})};
+   restored.title=row.title||restored.title;restored.intro=row.summary??restored.intro;
+   if(row.hero_image_path)restored.cover=row.hero_image_path;
+   merged[row.slug]=restored;
+  });
+  docs=merged;saveLocal();
+  if(render){renderNav();setPage(current in docs?current:'overview');}
+ }
+}
+async function loadCloudSettings(){
+ if(!supabaseClient)return;
+ const {data,error}=await supabaseClient.from('site_settings').select('key,value');
+ if(error)throw error;
+ const settings=Object.fromEntries((data||[]).map(r=>[r.key,r.value]));
+ if(Object.prototype.hasOwnProperty.call(settings,'poster')){
+  const url=settings.poster?.url||'';if(url)localStorage.setItem(STORAGE_POSTER,url);else localStorage.removeItem(STORAGE_POSTER);applyPoster(url);
+ }else loadPoster();
+ if(Object.prototype.hasOwnProperty.call(settings,'page_background')){
+  const url=settings.page_background?.url||'';if(url)localStorage.setItem(STORAGE_PAGE_BG,url);else localStorage.removeItem(STORAGE_PAGE_BG);applyPageBackground(url);
+ }else loadPageBackground();
+ if(settings.button_theme){localStorage.setItem(STORAGE_BUTTON_THEME,JSON.stringify(settings.button_theme));applyButtonTheme(settings.button_theme);}
+ else applyButtonTheme(readButtonTheme());
+}
+async function activateAdminSession(user){
+ if(!supabaseClient||!user)return false;
+ const {data,error}=await supabaseClient.from('profiles').select('role,display_name').eq('id',user.id).maybeSingle();
+ if(error)throw error;
+ if(!data||data.role!=='admin'){
+  authUser=null;authRole='viewer';adminUnlocked=false;document.body.classList.remove('admin');$('adminTools').classList.remove('show');$('adminBtn').textContent='관리자 접속';
+  await supabaseClient.auth.signOut();toast('이 계정은 열람 전용입니다. 최고 관리자만 수정할 수 있습니다.',true);return false;
+ }
+ authUser=user;authRole=data.role;adminUnlocked=true;document.body.classList.add('admin');$('adminTools').classList.add('show');$('adminBtn').textContent='관리자 로그아웃';
+ return true;
+}
+async function startRealtime(){
+ if(!supabaseClient||realtimeChannel)return;
+ realtimeChannel=supabaseClient.channel('linring-wiki-live-sync')
+  .on('postgres_changes',{event:'*',schema:'public',table:'wiki_documents'},async()=>{try{await loadCloudDocuments(true);}catch(e){console.error(e);}})
+  .on('postgres_changes',{event:'*',schema:'public',table:'site_settings'},async()=>{try{await loadCloudSettings();}catch(e){console.error(e);}})
+  .subscribe();
+}
+async function migrateCurrentBrowserToCloud(){
+ if(!adminUnlocked||authRole!=='admin')return;
+ const ok=confirm('현재 이 브라우저에 저장된 문서·배경·제목 사진·버튼 색상을 공용 저장소에 등록합니다. 기존 공용 문서가 같은 항목이면 덮어씁니다. 진행할까요?');
+ if(!ok)return;
+ const button=$('cloudMigrateBtn');button.disabled=true;button.textContent='자료 이전 중...';
+ try{
+  for(const id of Object.keys(docs)){await saveCloudDocument(id);}
+  const poster=localStorage.getItem(STORAGE_POSTER)||'';
+  const pageBg=localStorage.getItem(STORAGE_PAGE_BG)||'';
+  const posterUrl=await uploadDataUrlIfNeeded(poster,'site/poster');
+  const bgUrl=await uploadDataUrlIfNeeded(pageBg,'site/background');
+  await saveCloudSetting('poster',{url:posterUrl||''});
+  await saveCloudSetting('page_background',{url:bgUrl||''});
+  await saveCloudSetting('button_theme',readButtonTheme());
+  await loadCloudDocuments(false);await loadCloudSettings();
+  toast('기존 자료를 공용 저장소로 이전했습니다.');
+ }catch(e){console.error(e);toast('자료 이전 실패: '+(e.message||'저장 오류'),true);}
+ finally{button.disabled=false;button.textContent='기존 자료 클라우드 이전';}
+}
+async function initializeCloud(){
+ if(!cloudConfigured()){
+  setSyncStatus('연결 정보 입력 필요',false);
+  toast('index.html 안의 Supabase 주소와 공개 키를 먼저 입력해야 합니다.',true);return;
+ }
+ try{
+  if(!window.supabase?.createClient)throw new Error('Supabase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해주세요.');
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  await loadCloudDocuments(false);await loadCloudSettings();cloudReady=true;setSyncStatus('공용 저장소 연결됨');
+  await startRealtime();
+  const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;
+  if(data.session?.user){try{await activateAdminSession(data.session.user);}catch(e){console.error(e);}}
+  renderNav();setPage(current in docs?current:'overview');
+  supabaseClient.auth.onAuthStateChange((event)=>{
+   if(event==='SIGNED_OUT'){authUser=null;authRole='viewer';adminUnlocked=false;document.body.classList.remove('admin');$('adminTools').classList.remove('show');$('adminBtn').textContent='관리자 접속';}
+  });
+ }catch(e){console.error(e);setSyncStatus('연결 오류',false);toast('공용 저장소 연결 오류: '+(e.message||'설정 확인 필요'),true);}
+}
 function renderNav(){
  let html='';
  groups.forEach(g=>{
@@ -461,15 +590,27 @@ function setPage(id){
  history.replaceState(null,'',`#${id}`);
 }
 
-// Login and admin controls
-$('adminBtn').addEventListener('click',()=>{if(adminUnlocked){lockAdmin();return;}$('loginPassword').value='';showModal('loginModal');$('loginPassword').focus();});
-$('loginSubmit').addEventListener('click',()=>{
- const saved=localStorage.getItem(STORAGE_PASS)||DEFAULT_ADMIN_PASSWORD;
- if($('loginPassword').value===saved){adminUnlocked=true;document.body.classList.add('admin');$('adminTools').classList.add('show');$('adminBtn').textContent='관리자 잠금';hideModal('loginModal');toast('관리자 편집 권한이 활성화되었습니다.');}
- else toast('암호가 올바르지 않습니다.',true);
+// 로그인: Supabase 계정 인증 + 최고 관리자 권한 확인
+$('adminBtn').addEventListener('click',async()=>{
+ if(adminUnlocked){await supabaseClient?.auth.signOut();lockAdmin();return;}
+ $('loginEmail').value='';$('loginPassword').value='';showModal('loginModal');$('loginEmail').focus();
+});
+$('loginSubmit').addEventListener('click',async()=>{
+ if(!supabaseClient||!cloudReady){toast('공용 저장소 연결이 완료되지 않았습니다.',true);return;}
+ const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+ if(!email||!password){toast('이메일과 비밀번호를 입력해주세요.',true);return;}
+ const button=$('loginSubmit');button.disabled=true;button.textContent='로그인 확인 중...';
+ try{
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  const allowed=await activateAdminSession(data.user);
+  if(allowed){hideModal('loginModal');$('loginPassword').value='';toast('최고 관리자 로그인 완료');}
+ }catch(e){toast('로그인 실패: '+(e.message||'계정 정보를 확인해주세요.'),true);}
+ finally{button.disabled=false;button.textContent='관리자 로그인';}
 });
 $('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginSubmit').click();});
-function lockAdmin(){adminUnlocked=false;document.body.classList.remove('admin');$('adminTools').classList.remove('show');$('adminBtn').textContent='관리자 접속';toast('관리자 모드를 종료했습니다.');}
+$('loginEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginPassword').focus();});
+function lockAdmin(){authUser=null;authRole='viewer';adminUnlocked=false;document.body.classList.remove('admin');$('adminTools').classList.remove('show');$('adminBtn').textContent='관리자 접속';}
 function showModal(id){$(id).classList.add('show');}function hideModal(id){$(id).classList.remove('show');}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
 document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
@@ -518,8 +659,8 @@ $('blocksEditor').addEventListener('click',e=>{
 $('blocksEditor').addEventListener('change',async e=>{
  const input=e.target.closest('.block-image-file');if(!input)return;const file=input.files?.[0];if(!file)return;syncEditorBlocksFromForm();const i=Number(input.dataset.index);try{const data=await imageFileToDataUrl(file,1280,900);if(editorBlocks[i])editorBlocks[i].image=data;const card=input.closest('.edit-block-card');const preview=card?.querySelector('.edit-image-preview');if(preview){preview.src=data;preview.classList.add('show');}toast('세부 항목 사진을 적용했습니다.');}catch(err){toast(err.message,true);}input.value='';
 });
-$('saveDoc').addEventListener('click',()=>{
- if(!adminUnlocked)return;
+$('saveDoc').addEventListener('click',async()=>{
+ if(!adminUnlocked||authRole!=='admin')return;
  const cards=[...$('blocksEditor').querySelectorAll('.edit-block-card')];const newBlocks=cards.map((card,i)=>{
   const h=card.querySelector('.block-heading').value.trim()||`세부 항목 ${i+1}`;const body=card.querySelector('.block-text').value.trim();const currentBlock=editorBlocks[i];
   if(currentBlock.original&&body===currentBlock.originalBody&&h===(currentBlock.original.h||'')){
@@ -528,32 +669,32 @@ $('saveDoc').addEventListener('click',()=>{
   const result={h,type:'content',text:body};if(currentBlock.image)result.image=currentBlock.image;return result;
  });
  const d=docs[current];d.title=$('editTitle').value.trim()||d.title;d.en=$('editEn').value.trim()||d.en;d.intro=$('editIntro').value.trim();d.tags=$('editTags').value.split(',').map(x=>x.trim()).filter(Boolean);d.blocks=newBlocks;if(selectedImage)d.cover=selectedImage;else delete d.cover;
- if(saveLocal()){hideModal('editModal');setPage(current);toast('문서·설명·이미지가 저장되었습니다.');}
+ const button=$('saveDoc');button.disabled=true;button.textContent='공용 저장 중...';
+ try{await saveCloudDocument(current);hideModal('editModal');setPage(current);toast('문서와 사진을 공용 저장소에 저장했습니다.');}
+ catch(e){console.error(e);toast('문서 저장 실패: '+(e.message||'저장 오류'),true);}
+ finally{button.disabled=false;button.textContent='문서 저장';}
 });
+$('cloudMigrateBtn').addEventListener('click',migrateCurrentBrowserToCloud);
 $('backupBtn').addEventListener('click',()=>{
  const blob=new Blob([JSON.stringify({format:'LINRING_ARCHIVE_BACKUP_V2',내보낸시각:new Date().toISOString(),docs,poster:localStorage.getItem(STORAGE_POSTER)||null,pageBackground:localStorage.getItem(STORAGE_PAGE_BG)||null,buttonTheme:readButtonTheme()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='린링_기록보관소_백업.json';a.click();URL.revokeObjectURL(a.href);toast('전체 문서 백업 파일을 생성했습니다.');
 });
 $('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
-$('restoreFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),candidate=data.docs||data;if(!candidate.overview||!candidate.pending)throw new Error('린링 백업 파일이 아닙니다.');docs=candidate;if(data.poster){localStorage.setItem(STORAGE_POSTER,data.poster);applyPoster(data.poster);}else{localStorage.removeItem(STORAGE_POSTER);applyPoster('');}if(data.pageBackground){localStorage.setItem(STORAGE_PAGE_BG,data.pageBackground);applyPageBackground(data.pageBackground);}else{localStorage.removeItem(STORAGE_PAGE_BG);applyPageBackground('');}if(data.buttonTheme&&typeof data.buttonTheme==='object'){localStorage.setItem(STORAGE_BUTTON_THEME,JSON.stringify(data.buttonTheme));applyButtonTheme(data.buttonTheme);}else{localStorage.removeItem(STORAGE_BUTTON_THEME);applyButtonTheme(DEFAULT_BUTTON_THEME);}if(saveLocal()){setPage(current in docs?current:'overview');toast('백업 데이터와 배경 사진을 복원했습니다.');}}catch(err){toast('복원 실패: '+err.message,true);}e.target.value='';};reader.readAsText(file);});
-$('changePassBtn').addEventListener('click',()=>showModal('passModal'));
+$('restoreFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=async()=>{try{if(!adminUnlocked||authRole!=='admin')throw new Error('최고 관리자만 복원할 수 있습니다.');const data=JSON.parse(reader.result),candidate=data.docs||data;if(!candidate.overview||!candidate.pending)throw new Error('린링 백업 파일이 아닙니다.');docs=candidate;if(data.poster){localStorage.setItem(STORAGE_POSTER,data.poster);applyPoster(data.poster);}else{localStorage.removeItem(STORAGE_POSTER);applyPoster('');}if(data.pageBackground){localStorage.setItem(STORAGE_PAGE_BG,data.pageBackground);applyPageBackground(data.pageBackground);}else{localStorage.removeItem(STORAGE_PAGE_BG);applyPageBackground('');}if(data.buttonTheme&&typeof data.buttonTheme==='object'){localStorage.setItem(STORAGE_BUTTON_THEME,JSON.stringify(data.buttonTheme));applyButtonTheme(data.buttonTheme);}else{localStorage.removeItem(STORAGE_BUTTON_THEME);applyButtonTheme(DEFAULT_BUTTON_THEME);}if(saveLocal()){for(const id of Object.keys(docs)){await saveCloudDocument(id);}const poster=await uploadDataUrlIfNeeded(data.poster||'','site/poster');const bg=await uploadDataUrlIfNeeded(data.pageBackground||'','site/background');await saveCloudSetting('poster',{url:poster||''});await saveCloudSetting('page_background',{url:bg||''});await saveCloudSetting('button_theme',data.buttonTheme||DEFAULT_BUTTON_THEME);setPage(current in docs?current:'overview');toast('백업 자료를 공용 저장소에 복원했습니다.');}}catch(err){toast('복원 실패: '+err.message,true);}e.target.value='';};reader.readAsText(file);});
 $('buttonColorBtn').addEventListener('click',()=>{if(!adminUnlocked)return;applyButtonTheme(readButtonTheme());showModal('buttonColorModal');});
 Object.values(BUTTON_THEME_FIELDS).forEach(id=>$(id).addEventListener('input',()=>applyButtonTheme(collectButtonTheme())));
-$('saveButtonColors').addEventListener('click',()=>{if(!adminUnlocked)return;const theme=collectButtonTheme();try{localStorage.setItem(STORAGE_BUTTON_THEME,JSON.stringify(theme));applyButtonTheme(theme);hideModal('buttonColorModal');toast('위키 버튼 색상을 저장했습니다.');}catch(e){toast('버튼 색상을 저장하지 못했습니다.',true);}});
-$('resetButtonColors').addEventListener('click',()=>{if(!adminUnlocked)return;applyButtonTheme(DEFAULT_BUTTON_THEME);try{localStorage.removeItem(STORAGE_BUTTON_THEME);toast('기본 버튼 색상으로 되돌렸습니다.');}catch(e){toast('기본 색상 적용에 실패했습니다.',true);}});
-$('savePass').addEventListener('click',()=>{
- const saved=localStorage.getItem(STORAGE_PASS)||DEFAULT_ADMIN_PASSWORD,old=$('oldPass').value,next=$('newPass').value;if(old!==saved){toast('현재 암호가 올바르지 않습니다.',true);return;}if(next.length<8){toast('새 암호는 8자 이상으로 설정하십시오.',true);return;}localStorage.setItem(STORAGE_PASS,next);$('oldPass').value='';$('newPass').value='';hideModal('passModal');toast('관리자 암호를 변경했습니다.');
-});
-
+$('saveButtonColors').addEventListener('click',async()=>{if(!adminUnlocked||authRole!=='admin')return;const theme=collectButtonTheme();try{await saveCloudSetting('button_theme',theme);localStorage.setItem(STORAGE_BUTTON_THEME,JSON.stringify(theme));applyButtonTheme(theme);hideModal('buttonColorModal');toast('버튼 색상을 모든 방문자에게 적용했습니다.');}catch(e){toast('버튼 색상 저장 실패: '+(e.message||''),true);}});
+$('resetButtonColors').addEventListener('click',async()=>{if(!adminUnlocked||authRole!=='admin')return;applyButtonTheme(DEFAULT_BUTTON_THEME);try{await saveCloudSetting('button_theme',DEFAULT_BUTTON_THEME);localStorage.removeItem(STORAGE_BUTTON_THEME);toast('기본 버튼 색상을 모든 방문자에게 적용했습니다.');}catch(e){toast('기본 색상 저장 실패: '+(e.message||''),true);}});
 $('posterUploadBtn').addEventListener('click',()=>{if(adminUnlocked)$('posterFile').click();});
-$('posterRemoveBtn').addEventListener('click',()=>{if(!adminUnlocked)return;localStorage.removeItem(STORAGE_POSTER);applyPoster('');toast('상단 포스터를 제거했습니다.');});
-$('posterFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!adminUnlocked){e.target.value='';return;}try{const data=await imageFileToDataUrl(file,1920,1100);localStorage.setItem(STORAGE_POSTER,data);applyPoster(data);toast('제목 배너 사진을 저장했습니다.');}catch(err){toast(err.message||'제목 사진을 저장하지 못했습니다.',true);}e.target.value='';});
+$('posterRemoveBtn').addEventListener('click',async()=>{if(!adminUnlocked||authRole!=='admin')return;try{await saveCloudSetting('poster',{url:''});localStorage.removeItem(STORAGE_POSTER);applyPoster('');toast('제목 포스터를 모든 방문자 화면에서 제거했습니다.');}catch(e){toast('포스터 설정 저장 실패: '+(e.message||''),true);}});
+$('posterFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!adminUnlocked||authRole!=='admin'){e.target.value='';return;}try{const data=await imageFileToDataUrl(file,1920,1100);const url=await uploadDataUrlIfNeeded(data,'site/poster');await saveCloudSetting('poster',{url});localStorage.setItem(STORAGE_POSTER,url);applyPoster(url);toast('제목 포스터를 모든 방문자에게 적용했습니다.');}catch(err){toast(err.message||'제목 사진을 저장하지 못했습니다.',true);}e.target.value='';});
 $('pageBgUploadBtn').addEventListener('click',()=>{if(adminUnlocked)$('pageBgFile').click();});
-$('pageBgRemoveBtn').addEventListener('click',()=>{if(!adminUnlocked)return;localStorage.removeItem(STORAGE_PAGE_BG);applyPageBackground('');toast('전체 배경 사진을 제거했습니다.');});
-$('pageBgFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!adminUnlocked){e.target.value='';return;}try{const data=await imageFileToDataUrl(file,1920,1200);localStorage.setItem(STORAGE_PAGE_BG,data);applyPageBackground(data);toast('전체 배경 사진을 저장했습니다.');}catch(err){toast(err.message||'전체 배경을 저장하지 못했습니다.',true);}e.target.value='';});
+$('pageBgRemoveBtn').addEventListener('click',async()=>{if(!adminUnlocked||authRole!=='admin')return;try{await saveCloudSetting('page_background',{url:''});localStorage.removeItem(STORAGE_PAGE_BG);applyPageBackground('');toast('전체 배경을 모든 방문자 화면에서 제거했습니다.');}catch(e){toast('배경 설정 저장 실패: '+(e.message||''),true);}});
+$('pageBgFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;if(!adminUnlocked||authRole!=='admin'){e.target.value='';return;}try{const data=await imageFileToDataUrl(file,1920,1200);const url=await uploadDataUrlIfNeeded(data,'site/background');await saveCloudSetting('page_background',{url});localStorage.setItem(STORAGE_PAGE_BG,url);applyPageBackground(url);toast('전체 배경을 모든 방문자에게 적용했습니다.');}catch(err){toast(err.message||'전체 배경을 저장하지 못했습니다.',true);}e.target.value='';});
 loadPoster();
 loadPageBackground();
 applyButtonTheme(readButtonTheme());
 const start=location.hash.slice(1);renderNav();setPage(docs[start]?start:'overview');
+initializeCloud();
 </script>
 </body>
 </html>
