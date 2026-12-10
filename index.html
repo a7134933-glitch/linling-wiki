@@ -186,42 +186,21 @@ body.admin .section-edit-row{display:flex}
   </aside>
   <main class="main">
     <div class="mainhead"><div class="crumb">자료실 / <b id="crumb">01 서버 개요</b></div></div>
-    <div class="admin-tools" id="adminTools"><span>최고 관리자 전용 / 문서·사진·배경·버튼 색상 수정 가능</span><button class="btn red" id="editPage">현재 문서 편집</button><button class="btn" id="cloudMigrateBtn">기존 자료 클라우드 이전</button><button class="btn" id="backupBtn">백업 내보내기</button><button class="btn" id="restoreBtn">백업 불러오기</button><button class="btn" id="buttonColorBtn">위키 버튼 색상</button><button class="btn red" id="posterUploadBtn">제목 배너 사진 등록</button><button class="btn" id="posterRemoveBtn">제목 사진 제거</button><button class="btn red" id="pageBgUploadBtn">전체 배경 사진 등록</button><button class="btn" id="pageBgRemoveBtn">전체 배경 제거</button><input type="file" id="posterFile" accept="image/*" hidden><input type="file" id="pageBgFile" accept="image/*" hidden><input type="file" id="restoreFile" accept="application/json" hidden></div>
+    <div class="admin-tools" id="adminTools"><span>최고 관리자 전용 / 이메일 인증 로그인 · 문서·사진·배경·버튼 색상 수정 가능</span><button class="btn red" id="editPage">현재 문서 편집</button><button class="btn" id="cloudMigrateBtn">기존 자료 클라우드 이전</button><button class="btn" id="backupBtn">백업 내보내기</button><button class="btn" id="restoreBtn">백업 불러오기</button><button class="btn" id="buttonColorBtn">위키 버튼 색상</button><button class="btn red" id="posterUploadBtn">제목 배너 사진 등록</button><button class="btn" id="posterRemoveBtn">제목 사진 제거</button><button class="btn red" id="pageBgUploadBtn">전체 배경 사진 등록</button><button class="btn" id="pageBgRemoveBtn">전체 배경 제거</button><input type="file" id="posterFile" accept="image/*" hidden><input type="file" id="pageBgFile" accept="image/*" hidden><input type="file" id="restoreFile" accept="application/json" hidden></div>
     <article class="article" id="article"></article>
   </main>
 </div>
 <footer class="footer"><span>린링 생존 네트워크 / 내부 기록 보관소</span><span>정적을 믿지 마라.</span></footer>
 </div>
 
-<!-- 로그인 -->
-<div class="modalback" id="loginModal" role="dialog" aria-modal="true" aria-label="관리자 로그인">
- <div class="modal" style="max-width:390px">
+<!-- 비밀번호 없는 이메일 링크 로그인 -->
+<div class="modalback" id="loginModal" role="dialog" aria-modal="true" aria-label="관리자 이메일 로그인">
+ <div class="modal" style="max-width:430px">
   <div class="modalhead"><strong>접근 제한 / 관리자 전용</strong><button class="btn" data-close="loginModal">닫기</button></div>
-  <p class="editorhint">최고 관리자 계정으로 로그인해야 문서와 디자인을 수정할 수 있습니다. 일반 이용자는 로그인하지 않아도 문서를 볼 수 있습니다.</p>
-  <div class="field"><label>관리자 이메일</label><input id="loginEmail" type="email" autocomplete="username" placeholder="관리자 이메일 주소"></div>
-  <div class="field"><label>비밀번호</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Supabase 계정 비밀번호"></div>
-  <div class="modalactions"><button class="btn" id="forgotPasswordOpen" type="button">비밀번호를 잊으셨나요?</button><button class="btn red" id="loginSubmit">관리자 로그인</button></div>
- </div>
-</div>
-
-<!-- 비밀번호 재설정 메일 요청 -->
-<div class="modalback" id="forgotPasswordModal" role="dialog" aria-modal="true" aria-label="비밀번호 재설정 메일">
- <div class="modal" style="max-width:430px">
-  <div class="modalhead"><strong>관리자 비밀번호 재설정</strong><button class="btn" data-close="forgotPasswordModal">닫기</button></div>
-  <p class="editorhint">최고 관리자 계정에 등록된 이메일 주소를 입력하세요. 비밀번호 재설정 링크를 보내드립니다.</p>
-  <div class="field"><label>관리자 이메일</label><input id="recoveryEmail" type="email" autocomplete="email" placeholder="최고 관리자 이메일 주소"></div>
-  <div class="modalactions"><button class="btn" id="backToLogin" type="button">로그인으로 돌아가기</button><button class="btn red" id="sendRecoveryEmail" type="button">재설정 메일 보내기</button></div>
- </div>
-</div>
-
-<!-- 새 비밀번호 설정 -->
-<div class="modalback" id="passwordRecoveryModal" role="dialog" aria-modal="true" aria-label="새 비밀번호 설정">
- <div class="modal" style="max-width:430px">
-  <div class="modalhead"><strong>새 관리자 비밀번호 설정</strong></div>
-  <p class="editorhint">이메일 인증이 확인되었습니다. 새 비밀번호를 입력하고 저장하세요. 다른 사람과 공유하지 말고 안전한 곳에 보관하세요.</p>
-  <div class="field"><label>새 비밀번호 (10자 이상 권장)</label><input id="recoveryNewPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호"></div>
-  <div class="field"><label>새 비밀번호 확인</label><input id="recoveryConfirmPassword" type="password" autocomplete="new-password" placeholder="새 비밀번호 다시 입력"></div>
-  <div class="modalactions"><button class="btn red" id="saveRecoveredPassword" type="button">새 비밀번호 저장</button></div>
+  <p class="editorhint">비밀번호를 입력하지 않습니다. 최고 관리자 이메일을 입력하면 일회용 로그인 링크를 보내드립니다. 이메일을 실제로 열 수 있는 사람만 링크를 눌러 로그인할 수 있습니다. 초대된 계정만 로그인할 수 있습니다.</p>
+  <div class="field"><label>최고 관리자 이메일</label><input id="loginEmail" type="email" autocomplete="email" placeholder="최고 관리자 이메일 주소"></div>
+  <p class="editorhint" id="loginMessage" aria-live="polite">로그인 링크는 이메일로 발송됩니다. 링크를 누르면 린링 위키로 돌아옵니다.</p>
+  <div class="modalactions"><button class="btn red" id="loginSubmit" type="button">이메일로 로그인 링크 받기</button></div>
  </div>
 </div>
 
@@ -551,13 +530,14 @@ async function initializeCloud(){
  try{
   if(!window.supabase?.createClient)throw new Error('Supabase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해주세요.');
   supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  // 복구 링크로 돌아오는 순간 PASSWORD_RECOVERY 이벤트를 놓치지 않도록 일찍 등록합니다.
+  // 이메일 로그인 링크를 눌러 돌아오면 세션을 확인하고 최고 관리자 권한을 검사합니다.
   supabaseClient.auth.onAuthStateChange((event,session)=>{
-   if(event==='PASSWORD_RECOVERY'){
-    setTimeout(()=>{
-     hideModal('loginModal');hideModal('forgotPasswordModal');
-     $('recoveryNewPassword').value='';$('recoveryConfirmPassword').value='';
-     showModal('passwordRecoveryModal');
+   if(event==='SIGNED_IN' && session?.user){
+    setTimeout(async()=>{
+     try{
+      const allowed=await activateAdminSession(session.user);
+      if(allowed){hideModal('loginModal');toast('이메일 인증 완료 / 최고 관리자 로그인');}
+     }catch(e){console.error(e);toast('계정 권한 확인에 실패했습니다: '+(e.message||''),true);}
     },0);
    }
    if(event==='SIGNED_OUT'){
@@ -622,66 +602,36 @@ function setPage(id){
  history.replaceState(null,'',`#${id}`);
 }
 
-// 로그인: Supabase 계정 인증 + 최고 관리자 권한 확인
+// 비밀번호 없는 이메일 매직 링크 로그인
 $('adminBtn').addEventListener('click',async()=>{
  if(adminUnlocked){await supabaseClient?.auth.signOut();lockAdmin();return;}
- $('loginEmail').value='';$('loginPassword').value='';showModal('loginModal');$('loginEmail').focus();
+ $('loginEmail').value='';
+ $('loginMessage').textContent='로그인 링크는 이메일로 발송됩니다. 링크를 누르면 린링 위키로 돌아옵니다.';
+ showModal('loginModal');$('loginEmail').focus();
 });
 $('loginSubmit').addEventListener('click',async()=>{
  if(!supabaseClient||!cloudReady){toast('공용 저장소 연결이 완료되지 않았습니다.',true);return;}
- const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
- if(!email||!password){toast('이메일과 비밀번호를 입력해주세요.',true);return;}
- const button=$('loginSubmit');button.disabled=true;button.textContent='로그인 확인 중...';
- try{
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  const allowed=await activateAdminSession(data.user);
-  if(allowed){hideModal('loginModal');$('loginPassword').value='';toast('최고 관리자 로그인 완료');}
- }catch(e){toast('로그인 실패: '+(e.message||'계정 정보를 확인해주세요.'),true);}
- finally{button.disabled=false;button.textContent='관리자 로그인';}
-});
-// 비밀번호 재설정 메일 요청 및 새 비밀번호 저장
-$('forgotPasswordOpen').addEventListener('click',()=>{
- $('recoveryEmail').value=$('loginEmail').value.trim();
- hideModal('loginModal');showModal('forgotPasswordModal');$('recoveryEmail').focus();
-});
-$('backToLogin').addEventListener('click',()=>{
- hideModal('forgotPasswordModal');showModal('loginModal');$('loginEmail').value=$('recoveryEmail').value.trim();$('loginEmail').focus();
-});
-$('sendRecoveryEmail').addEventListener('click',async()=>{
- if(!supabaseClient||!cloudReady){toast('공용 저장소 연결이 완료되지 않았습니다.',true);return;}
- const email=$('recoveryEmail').value.trim();
- if(!email){toast('관리자 이메일 주소를 입력해주세요.',true);return;}
- const button=$('sendRecoveryEmail');button.disabled=true;button.textContent='메일 요청 중...';
+ const email=$('loginEmail').value.trim();
+ if(!email){toast('최고 관리자 이메일을 입력해주세요.',true);return;}
+ const button=$('loginSubmit');button.disabled=true;button.textContent='로그인 링크 발송 중...';
  try{
   const redirectTo=window.location.origin+window.location.pathname;
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo});
+  const {error}=await supabaseClient.auth.signInWithOtp({
+   email,
+   options:{emailRedirectTo:redirectTo,shouldCreateUser:false}
+  });
   if(error)throw error;
-  hideModal('forgotPasswordModal');
-  toast('재설정 메일 요청을 보냈습니다. 받은편지함과 스팸함을 확인해주세요.');
- }catch(e){toast('재설정 메일 요청 실패: '+(e.message||'이메일 설정을 확인해주세요.'),true);}
- finally{button.disabled=false;button.textContent='재설정 메일 보내기';}
+  $('loginMessage').textContent='로그인 링크를 보냈습니다. 이메일 받은편지함(및 스팸함)을 열어 링크를 눌러주세요. 링크는 일정 시간이 지나면 만료됩니다.';
+  toast('이메일로 일회용 로그인 링크를 보냈습니다.');
+ }catch(e){
+  console.error(e);
+  toast('로그인 링크 발송 실패: '+(e.message||'이메일 설정을 확인해주세요.'),true);
+  $('loginMessage').textContent='메일을 보내지 못했습니다. 이메일 주소와 Supabase 이메일 발송 설정을 확인해주세요.';
+ }finally{
+  button.disabled=false;button.textContent='로그인 링크 다시 받기';
+ }
 });
-$('recoveryEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendRecoveryEmail').click();});
-$('saveRecoveredPassword').addEventListener('click',async()=>{
- if(!supabaseClient){toast('공용 저장소 연결이 필요합니다.',true);return;}
- const password=$('recoveryNewPassword').value;
- const confirmPassword=$('recoveryConfirmPassword').value;
- if(password.length<10){toast('새 비밀번호는 10자 이상으로 설정해주세요.',true);return;}
- if(password!==confirmPassword){toast('두 비밀번호가 서로 다릅니다.',true);return;}
- const button=$('saveRecoveredPassword');button.disabled=true;button.textContent='비밀번호 저장 중...';
- try{
-  const {data,error}=await supabaseClient.auth.updateUser({password});
-  if(error)throw error;
-  hideModal('passwordRecoveryModal');
-  $('recoveryNewPassword').value='';$('recoveryConfirmPassword').value='';
-  if(data?.user){const allowed=await activateAdminSession(data.user);if(allowed)toast('비밀번호 변경 및 최고 관리자 로그인 완료');else toast('비밀번호는 변경했지만 이 계정은 최고 관리자 권한이 아닙니다.',true);}
-  else toast('비밀번호 변경이 완료되었습니다. 새 비밀번호로 로그인해주세요.');
- }catch(e){toast('비밀번호 변경 실패: '+(e.message||'다시 시도해주세요.'),true);}
- finally{button.disabled=false;button.textContent='새 비밀번호 저장';}
-});
-$('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginSubmit').click();});
-$('loginEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginPassword').focus();});
+$('loginEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginSubmit').click();});
 function lockAdmin(){authUser=null;authRole='viewer';adminUnlocked=false;document.body.classList.remove('admin');$('adminTools').classList.remove('show');$('adminBtn').textContent='관리자 접속';}
 function showModal(id){$(id).classList.add('show');}function hideModal(id){$(id).classList.remove('show');}
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
